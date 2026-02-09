@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Norina ❤️</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style2.css">
+</head>
+
+<body>
+
+    <!-- ====== JELSZÓ MODAL ====== -->
+<div id="passwordModal">
+  <div class="password-box">
+    <h2>Valentin-nap 💖</h2>
+    <p>Add meg a jelszót</p>
+
+    <input type="password" id="valentinPasswordInput" placeholder="Jelszó...">
+
+    <div class="password-buttons">
+      <button id="passwordCancel">Mégse</button>
+      <button id="passwordConfirm">Megnyitás</button>
+    </div>
+
+    <p id="passwordError">Hibás jelszó!</p>
+  </div>
+</div>
+
+
+<!-- =========================
+     KEZDŐOLDAL (TABOK)
+========================= -->
+<section id="homeSection" class="section active-section">
+  <h1>Szia Norina! 💖</h1>
+  <p>Örülök, hogy itt vagy! Válassz egy kis meglepetést. 💌</p>
+
+  <div class="tabs">
+    <button class="tabBtn" data-target="egyuttSection">Ennyi ideje vagyunk együtt</button>
+    <button class="tabBtn" data-target="kepekSection">Közös képek</button>
+    <button class="tabBtn" data-target="honap6Section">6 hónap</button>
+    <button class="tabBtn" data-target="valentinSection">Valentin-nap</button>
+    <button class="tabBtn" data-target="rejtvenySection">Keresztrejtvény</button>
+  </div>
+</section>
+
+<!-- =========================
+     VALENTIN FÜL (BEÁGYAZOTT EREDETI KÓD)
+========================= -->
+<section id="valentinSection" class="section">
+  <button class="backBtn" data-target="homeSection">🏠 Vissza</button>
+
+  <!-- ====== SZÍNPAD (a boríték + mainContent ugyanarra a helyre tud kerülni) ====== -->
+  <div id="valentinStage">
+
+    <!-- ====== LEVÉL RÉSZ ====== -->
+    <div id="letterPart">
+      <!-- Csak ez a rész halványul el OPEN után (a mainContent nem) -->
+      <div id="envelopeStage">
+        <div class="envlope-wrapper">
+          <div id="envelope" class="close">
+            <div class="front flap"></div>
+            <div class="front pocket"></div>
+
+            <div class="letter">
+              <div class="words line1"></div>
+              <div class="words line2"></div>
+              <div class="words line3"></div>
+              <div class="words line4"></div>
+            </div>
+
+            <div class="hearts">
+              <div class="heart a1"></div>
+              <div class="heart a2"></div>
+              <div class="heart a3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reset">
+          <button id="open">Open</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== MAIN 3 OLDAL (OVERLAY – nem a levél alatt jelenik meg) ====== -->
+    <div id="mainContent">
+
+      <div class="page first-page active">
+        <h1>Norina, leszel a Valentinom? ❤️</h1>
+        <img src="assets/kep1.jpg" class="main-img" alt="Kép 1">
+        <div class="buttons">
+          <button id="yesBtn">IGEN ❤️</button>
+          <button id="noBtn">NEM 🙈</button>
+        </div>
+      </div>
+
+      <div class="page second-page">
+        <h1>TÉNYLEEEG?? 😳❤️</h1>
+        <img src="assets/kep2.jpg" class="main-img" alt="Kép 2">
+        <button id="reallyBtn">IGEEN!! ❤️</button>
+      </div>
+
+      <div class="page final-page">
+        <h1>HELLYEAAAH!!</h1>
+        <h2>Boldog Valentin-napot Szívem! ❤️</h2>
+        <img src="assets/kep3.gif" class="main-img" alt="GIF">
+      </div>
+
+      <audio id="music" src="assets/zene.mp3"></audio>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================
+     KERESZTREJTVÉNY FÜL
+========================= -->
+<section id="rejtvenySection" class="section">
+  <button class="backBtn" data-target="homeSection">🏠 Vissza</button>
+
+  <!-- VISSZASZÁMLÁLÓ -->
+  <div id="countdownWrapper">
+    <h1>💖 Hamarosan! 💖</h1>
+    <p>Ez a meglepetés csak február 14-én 00:00-tól nyílik meg.</p>
+
+    <div id="countdownBox">
+      <div class="time-block"><span id="cdDays">00</span><small>nap</small></div>
+      <div class="time-block"><span id="cdHours">00</span><small>óra</small></div>
+      <div class="time-block"><span id="cdMinutes">00</span><small>perc</small></div>
+      <div class="time-block"><span id="cdSeconds">00</span><small>mp</small></div>
+    </div>
+
+    <p class="countdownHint">🗓️ Megnyitás: február 14. 00:00</p>
+  </div>
+
+  <!-- REJTVÉNY (csak feb 14 után) -->
+  <div id="crosswordWrapper" style="display:none;">
+    <h1>Keresztrejtvény 💌</h1>
+    <p>Írd be a megoldásokat a kockákba! A sorok <b>első betűi</b> adják a Valentin jelszót.</p>
+
+    <div id="crosswordGrid" class="crossword-grid"></div>
+
+    <div class="crossword-actions">
+      <button id="checkCrosswordBtn" class="tabBtn">Ellenőrzés</button>
+      <p id="crosswordResult" class="crossword-result"></p>
+    </div>
+
+    <h2>Kérdések</h2>
+    <ol id="crosswordClues" class="crossword-clues"></ol>
+  </div>
+</section>
+
+<!-- =========================
+     KÖZÖS KÉPEK FÜL
+========================= -->
+<section id="kepekSection" class="section">
+  <button class="backBtn" data-target="homeSection">🏠 Vissza</button>
+
+  <h1>Közös képek 📸</h1>
+  <p>Tölts fel közös képeket. 💖</p>
+
+  <div class="uploadCard">
+    <input id="photoInput" type="file" accept="image/*" multiple>
+    <button id="uploadBtn" class="tabBtn">Feltöltés</button>
+    <p id="uploadStatus" class="uploadStatus"></p>
+  </div>
+
+  <div class="galleryHeader">
+    <h2>Galéria</h2>
+    <button id="refreshGalleryBtn" class="miniBtn">Frissítés</button>
+  </div>
+
+  <div id="galleryGrid" class="galleryGrid"></div>
+</section>
+
+
+<!-- =========================
+     6 HÓNAP FÜL
+========================= -->
+<section id="honap6Section" class="section">
+  <button class="backBtn" data-target="homeSection">🏠 Vissza</button>
+
+  <h1>6 hónap együtt 😍</h1>
+  <p>Itt később tudsz képeket, szöveget, mini idővonalat, stb. hozzáadni.</p>
+</section>
+
+<!-- =========================
+     EGYÜTT TÖLTÖTT IDŐ FÜL (SZÁMLÁLÓ)
+========================= -->
+<section id="egyuttSection" class="section">
+  <button class="backBtn" data-target="homeSection">🏠 Vissza</button>
+
+  <h1>Ennyi ideje vagyunk együtt 💖</h1>
+
+  <div class="counterBox">
+    <div class="counterBig" id="counterLine1">—</div>
+    <div class="counterSmall" id="counterLine2">—</div>
+  </div>
+
+  <p class="counterHint">Kezdet: 2025.08.08. 18:25, Sziget</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="js/script2.js"></script>
+<script src="js/konfetti.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/app.js"></script>
+<script src="js/rejtveny.js"></script>
+<script type="module" src="js/kepek_firebase.js"></script>
+
+
+</body>
+</html>
+
